@@ -136,28 +136,4 @@ document.addEventListener('DOMContentLoaded', () => {
         revealOnScroll.observe(el);
     });
 
-    // Add a css rule helper for the revealed state via JS injection if not in CSS
-    const styleAttr = document.createElement('style');
-    styleAttr.innerHTML = `
-        .revealed {
-            opacity: 1 !important;
-            transform: translateY(0) !important;
-        }
-        .nav-links.active {
-            display: flex !important;
-            flex-direction: column;
-            position: absolute;
-            top: 100%;
-            left: 0;
-            width: 100%;
-            background: var(--bg-cream);
-            padding: 40px;
-            box-shadow: var(--shadow-premium);
-            gap: 20px;
-        }
-        .nav-links.active li a {
-            color: var(--primary-maroon) !important;
-        }
-    `;
-    document.head.appendChild(styleAttr);
 });

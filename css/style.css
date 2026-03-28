@@ -357,7 +357,7 @@ header.sticky .nav-links li a:hover {
 
 .practice-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 40px;
 }
 
@@ -454,7 +454,7 @@ header.sticky .nav-links li a:hover {
 
 .testimonial-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 30px;
 }
 
@@ -746,18 +746,36 @@ header.sticky .mobile-menu-btn {
 }
 
 /* --- Responsive --- */
+/* --- Responsive --- */
 @media (max-width: 1200px) {
     .container { padding: 0 40px; }
     .hero h1 { font-size: 60px; }
 }
 
 @media (max-width: 991px) {
-    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 60px; }
+    .container { padding: 0 30px; }
+    .about-grid, .contact-grid { 
+        grid-template-columns: 1fr; 
+        gap: 60px; 
+    }
     .footer-grid { grid-template-columns: 1fr 1fr; }
     .hero h1 { font-size: 50px; }
+    .hero p { font-size: 18px; }
     section { padding: 80px 0; }
     
-    .mobile-menu-btn { display: block; }
+    /* Header & Nav */
+    header { padding: 20px 0; background-color: var(--deep-navy); }
+    header.sticky { padding: 15px 0; background-color: var(--bg-white); }
+    .logo { color: var(--bg-cream); }
+    header.sticky .logo { color: var(--primary-maroon); }
+    
+    .mobile-menu-btn { 
+        display: block; 
+        color: var(--bg-cream);
+        font-size: 24px;
+        cursor: pointer;
+    }
+    header.sticky .mobile-menu-btn { color: var(--primary-maroon); }
     
     .nav-links {
         display: none;
@@ -766,12 +784,13 @@ header.sticky .mobile-menu-btn {
         top: 100%;
         left: 0;
         width: 100%;
-        background: var(--bg-cream);
+        background: var(--bg-white);
         padding: 40px;
         box-shadow: var(--shadow-premium);
         gap: 25px;
         text-align: center;
         border-top: 1px solid rgba(0,0,0,0.05);
+        z-index: 1000;
     }
     
     .nav-links.active {
@@ -779,22 +798,61 @@ header.sticky .mobile-menu-btn {
     }
     
     .nav-links li a {
-        color: var(--primary-maroon) !important;
+        color: var(--text-main) !important;
         font-size: 16px;
+        font-weight: 600;
+        display: block;
+        padding: 10px 0;
+    }
+
+    .nav-links .nav-btn {
+        margin-top: 10px;
+        padding: 15px 30px;
+    }
+    
+    .hero-btns {
+        flex-direction: column;
+        width: 100%;
+        max-width: 400px;
+    }
+    
+    .hero-btns .btn {
+        width: 100%;
+        text-align: center;
     }
 }
 
 @media (max-width: 768px) {
-    .hero h1 { font-size: 44px; }
-    .hero p { font-size: 18px; }
-    .footer-grid { grid-template-columns: 1fr; }
-    .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+    .hero h1 { font-size: 40px; }
+    .hero p { font-size: 16px; }
+    .hero-btns { flex-direction: column; width: 100%; }
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-bottom { 
+        flex-direction: column; 
+        gap: 20px; 
+        text-align: center; 
+        padding-bottom: 30px;
+    }
     .section-header h2 { font-size: 32px; }
-    .contact-form { padding: 40px 30px; }
+    .about-text h3 { font-size: 26px; }
+    .contact-form { padding: 40px 25px; }
+    
+    .whatsapp-float, .scroll-to-top {
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 22px;
+    }
+    .whatsapp-float { bottom: 100px; }
+    .scroll-to-top { bottom: 30px; }
 }
 
 @media (max-width: 480px) {
-    .hero h1 { font-size: 36px; }
-    .hero-btns { flex-direction: column; gap: 15px; }
-    .btn { width: 100%; text-align: center; }
+    .hero h1 { font-size: 32px; }
+    .hero span { font-size: 12px; letter-spacing: 3px; }
+    .section-header span { font-size: 11px; }
+    .about-info { grid-template-columns: 1fr; }
+    .practice-grid, .testimonial-grid, .features-grid { grid-template-columns: 1fr; }
+    .testimonial-card { padding: 30px; }
+    .cta-section h2 { font-size: 28px; }
 }
